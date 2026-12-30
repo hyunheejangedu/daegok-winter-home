@@ -7,7 +7,7 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1a73e8">
-<title>2026 겨울방학 맞춤형교실</title>
+<title>2026학년도 맞춤형교실</title>
 <style>
   :root{
     --bg:#f6f8fb;
@@ -17,7 +17,6 @@
     --sub:#5f6b7a;
     --accent:#1a73e8;
     --accent-weak:#e8f0fe;
-    --arrow:#98a2b0;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;height:100%}
@@ -29,68 +28,76 @@
     -webkit-text-size-adjust:100%;
     min-height:100dvh;
     display:flex;
-    align-items:center;
+    align-items:flex-start;
     justify-content:center;
-    padding:24px 18px calc(24px + env(safe-area-inset-bottom));
+    padding:clamp(32px,8vh,64px) 16px calc(24px + env(safe-area-inset-bottom));
   }
   .wrap{
     width:100%;
-    max-width:460px;
+    max-width:520px;
+  }
+  .head{
+    text-align:center;
+    margin-bottom:clamp(18px,4vh,28px);
   }
   .school{
     font-size:13px;
     font-weight:600;
     color:var(--sub);
     letter-spacing:.02em;
-    margin:0 2px 6px;
+    margin:0 0 6px;
   }
   h1{
-    font-size:24px;
+    font-size:clamp(23px,6.6vw,30px);
     font-weight:800;
     line-height:1.3;
     letter-spacing:-0.02em;
-    margin:0 2px 22px;
+    margin:0;
+    word-break:keep-all;
   }
   .menu{
-    display:flex;
-    flex-direction:column;
-    gap:14px;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
   }
   .item{
     display:flex;
+    flex-direction:column;
     align-items:center;
-    justify-content:space-between;
-    gap:14px;
+    justify-content:center;
+    text-align:center;
     text-decoration:none;
     background:var(--card);
     border:1px solid var(--line);
-    border-radius:16px;
-    padding:20px 18px;
-    min-height:88px;
+    border-radius:18px;
+    padding:20px 12px;
+    min-height:120px;
     color:var(--text);
     box-shadow:0 1px 2px rgba(16,24,40,.04);
     transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
   }
   .item:active{transform:scale(.985)}
-  .item .txt{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .item .txt{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    min-width:0;
+  }
   .item .title{
-    font-size:19px;
+    font-size:clamp(16px,4.6vw,20px);
     font-weight:700;
-    letter-spacing:-0.01em;
+    letter-spacing:-0.02em;
     line-height:1.3;
     word-break:keep-all;
   }
+  .item .title .nb{white-space:nowrap}
   .item .desc{
-    font-size:13.5px;
+    font-size:clamp(11px,3vw,13px);
     color:var(--sub);
-    line-height:1.4;
+    line-height:1.35;
     word-break:keep-all;
-  }
-  .item .arrow{
-    flex:none;
-    width:22px;
-    height:22px;
-    color:var(--arrow);
+    text-wrap:balance;
   }
   .item.primary{
     background:var(--accent);
@@ -98,49 +105,52 @@
     color:#fff;
     box-shadow:0 6px 16px rgba(26,115,232,.22);
   }
-  .item.primary .desc{color:rgba(255,255,255,.86)}
-  .item.primary .arrow{color:#fff}
+  .item.primary .desc{color:rgba(255,255,255,.88)}
   .item.primary:focus-visible,
   .item:focus-visible{outline:3px solid var(--accent-weak);outline-offset:2px}
   @media (hover:hover){
     .item:hover{box-shadow:0 4px 14px rgba(16,24,40,.08);border-color:#c7d0dd}
     .item.primary:hover{box-shadow:0 8px 20px rgba(26,115,232,.28);border-color:var(--accent)}
   }
+  @media (min-width:480px){
+    .menu{gap:14px}
+    .item{padding:24px 16px;min-height:136px;border-radius:20px}
+    .item .txt{gap:8px}
+  }
   @media (min-width:640px){
-    h1{font-size:28px;margin-bottom:28px}
-    .item{padding:24px 22px;min-height:96px}
-    .item .title{font-size:21px}
+    .item{padding:28px 20px;min-height:148px}
+    .school{font-size:14px}
+    .head{margin-bottom:30px}
   }
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#111827;--card:#1b2331;--line:#2c3648;--text:#e8edf5;--sub:#9aa7b8;
-      --accent:#5b9bff;--accent-weak:#1e3358;--arrow:#8a96a8;
+      --accent:#5b9bff;--accent-weak:#1e3358;
     }
     .item.primary{color:#0b1220}
     .item.primary .desc{color:rgba(11,18,32,.78)}
-    .item.primary .arrow{color:#0b1220}
     .item.primary{box-shadow:0 6px 16px rgba(0,0,0,.35)}
   }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <p class="school">서울대곡초등학교</p>
-  <h1>2026 겨울방학 맞춤형교실</h1>
+  <header class="head">
+    <p class="school">서울대곡초등학교</p>
+    <h1>2026학년도 맞춤형교실</h1>
+  </header>
   <nav class="menu" aria-label="맞춤형교실 메뉴">
     <a class="item primary" id="apply" href="https://docs.google.com/forms/d/e/1FAIpQLSfRikqPjOUJMwSel2qj5f8mTJhkiurbChuj6Y6pUT6cEcwZ4Q/viewform">
       <span class="txt">
         <span class="title">맞춤형교실 신청하기</span>
-        <span class="desc">신규 신청 · 구글 설문지 이동</span>
+        <span class="desc">신규 신청 · 구글 설문지</span>
       </span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
     </a>
     <a class="item" id="lookup" href="https://hyunheejangedu.github.io/daegok-winter-2026/">
       <span class="txt">
-        <span class="title">신청 조회 · 수정 · 취소</span>
-        <span class="desc">학생명 · 연락처 뒤 4자리로 확인</span>
+        <span class="title">신청조회·<wbr><span class="nb">수정·취소</span></span>
+        <span class="desc">학생명 · 연락처 뒤 4자리</span>
       </span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
     </a>
   </nav>
 </main>
